@@ -108,15 +108,6 @@ async function startServer() {
   app.post("/api/chat", wrapHandler(chatPost));
   app.post("/api/tools/fetch", wrapHandler(fetchPost));
 
-  app.get("/aurora-source.zip", (_req, res) => {
-    const zipPath = path.resolve(__dirname, "public", "aurora-source.zip");
-    if (!fs.existsSync(zipPath)) {
-      res.status(404).json({ error: "Archive not found." });
-      return;
-    }
-    res.download(zipPath, "aurora-source.zip");
-  });
-
   if (!isProd) {
     const { createServer: createViteServer } = await import("vite");
     const vite = await createViteServer({

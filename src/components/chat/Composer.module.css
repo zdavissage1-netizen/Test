@@ -1,0 +1,237 @@
+.cx-wrap {
+  position: relative;
+  z-index: 15;
+  flex: none;
+  padding: 8px 24px 12px;
+  background: linear-gradient(to top, var(--bg) 62%, transparent);
+}
+
+.cx {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 14px 12px 10px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 24px;
+  background: var(--surface-solid);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 10px 34px -16px rgba(0, 0, 0, 0.55);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  cursor: text;
+}
+
+:global(html[data-theme="light"]) .cx {
+  box-shadow: 0 1px 2px rgba(20, 22, 26, 0.04), 0 12px 30px -18px rgba(20, 22, 26, 0.22);
+}
+
+.cx:focus-within {
+  border-color: color-mix(in srgb, var(--text) 24%, transparent);
+}
+
+.cx-wrap.is-dragging .cx {
+  border-color: var(--accent);
+  border-style: dashed;
+}
+
+.cx-drop {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--surface-solid) 92%, transparent);
+  color: var(--accent);
+  font-size: 13.5px;
+  font-weight: 550;
+  pointer-events: none;
+}
+
+.cx-attachments {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: -2px 0 10px;
+}
+
+.cx-attachment-summary {
+  color: var(--faint);
+  font-size: 11.5px;
+}
+
+.cx-input {
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  max-height: 260px;
+  padding: 2px 4px 0 0;
+  border: 0;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-y: auto;
+}
+
+.cx-input:focus-visible {
+  outline: none;
+}
+
+.cx-input::placeholder {
+  color: var(--muted);
+}
+
+.cx-input:disabled {
+  opacity: 0.6;
+}
+
+.cx-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  cursor: default;
+}
+
+.cx-left,
+.cx-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cx-right {
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.cx-icon-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-soft);
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.cx-icon-btn:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.cx-icon-btn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.cx-icon-btn:disabled {
+  opacity: 0.5;
+}
+
+.cx-warn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
+  color: var(--warning);
+  font-size: 11.5px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.cx-count {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.cx-count.is-warn {
+  color: var(--danger);
+}
+
+.cx-send {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+}
+
+.cx-send:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 86%, var(--text));
+}
+
+.cx-send:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.cx-send:disabled {
+  background: var(--surface-3);
+  color: var(--faint);
+  opacity: 1;
+}
+
+.cx-send.is-stop {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.cx-disclaimer {
+  max-width: 780px;
+  margin: 8px auto 0;
+  color: var(--faint);
+  font-size: 11.5px;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .cx-wrap {
+    padding: 6px 10px max(10px, env(safe-area-inset-bottom));
+  }
+
+  .cx {
+    padding: 12px 8px 8px 14px;
+    border-radius: 22px;
+  }
+
+  .cx-disclaimer {
+    margin-top: 6px;
+    font-size: 10.5px;
+  }
+}
+
+@media (max-width: 640px) {
+  .cx-count,
+.cx-warn span {
+    display: none;
+  }
+
+  .cx-warn {
+    width: 26px;
+    padding: 0;
+    justify-content: center;
+  }
+}

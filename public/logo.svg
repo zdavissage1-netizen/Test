@@ -1,0 +1,53 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aurora logo">
+  <defs>
+    <radialGradient id="orbBase" cx="38%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#b7a9ff"/>
+      <stop offset="55%" stop-color="#8f7bff"/>
+      <stop offset="100%" stop-color="#6a55d8"/>
+    </radialGradient>
+    <radialGradient id="orbPink" cx="18%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#ff8fb8" stop-opacity="0.95"/>
+      <stop offset="70%" stop-color="#ff8fb8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbTeal" cx="82%" cy="82%" r="55%">
+      <stop offset="0%" stop-color="#3bd8c7" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#3bd8c7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbHighlight" cx="34%" cy="26%" r="40%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="35%" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="core" cx="38%" cy="32%" r="75%">
+      <stop offset="0%" stop-color="#2a2447"/>
+      <stop offset="70%" stop-color="#0b0916"/>
+      <stop offset="100%" stop-color="#05040b"/>
+    </radialGradient>
+    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="1.6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="orbShadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#8f7bff" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#orbShadow)">
+    <circle cx="32" cy="32" r="24" fill="url(#orbBase)"/>
+    <circle cx="32" cy="32" r="24" fill="url(#orbPink)"/>
+    <circle cx="32" cy="32" r="24" fill="url(#orbTeal)"/>
+    <circle cx="32" cy="32" r="24" fill="url(#orbHighlight)"/>
+    <circle cx="32" cy="32" r="24" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1"/>
+  </g>
+
+  <ellipse cx="32" cy="32" rx="28.5" ry="13.5" transform="rotate(-24 32 32)"
+    stroke="#8f7bff" stroke-opacity="0.55" stroke-width="1.4"
+    stroke-dasharray="0 66 44 66" stroke-linecap="round"/>
+
+  <circle cx="32" cy="32" r="15.5" fill="url(#core)"/>
+
+  <circle cx="42.5" cy="20" r="1.9" fill="#ffffff" filter="url(#softGlow)"/>
+</svg>

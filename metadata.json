@@ -1,0 +1,6 @@
+{
+  "name": "Aurora",
+  "description": "A local-first, streaming AI chat workspace with multi-provider models, Markdown rendering, syntax-highlighted code, reasoning traces, web fetch, attachments, and exports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
